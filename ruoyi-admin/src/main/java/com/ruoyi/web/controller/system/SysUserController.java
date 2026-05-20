@@ -24,6 +24,7 @@ import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.common.core.text.Convert;
 import com.ruoyi.common.enums.BusinessType;
+import com.ruoyi.common.utils.CsvUtil;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.common.utils.ShiroUtils;
 import com.ruoyi.common.utils.StringUtils;
@@ -87,6 +88,25 @@ public class SysUserController extends BaseController
         List<SysUser> list = userService.selectUserList(user);
         ExcelUtil<SysUser> util = new ExcelUtil<SysUser>(SysUser.class);
         return util.exportExcel(list, "用户数据");
+    }
+
+    /**
+     * 导出用户列表为 CSV 格式
+     *
+     * @param userName 用户名称（可选）
+     * @param status 状态（可选）
+     * @param response HTTP 响应
+     */
+    @Log(title = "用户管理", businessType = BusinessType.EXPORT)
+    @GetMapping("/exportCsv")
+    public void exportCsv(String userName, String status, jakarta.servlet.http.HttpServletResponse response)
+    {
+        SysUser query = new SysUser();
+        query.setUserName(userName);
+        query.setStatus(status);
+        List<SysUser> list = userService.selectUserListForExport(query);
+        CsvUtil<SysUser> util = new CsvUtil<>(SysUser.class);
+        util.exportCsv(response, list, "users");
     }
 
     @Log(title = "用户管理", businessType = BusinessType.IMPORT)

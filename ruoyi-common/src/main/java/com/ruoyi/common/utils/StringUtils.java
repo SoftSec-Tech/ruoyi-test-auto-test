@@ -41,13 +41,13 @@ public class StringUtils extends org.apache.commons.lang3.StringUtils
 
     /**
      * * 判断一个Collection是否为空， 包含List，Set，Queue
-     * 
+     *
      * @param coll 要判断的Collection
      * @return true：为空 false：非空
      */
     public static boolean isEmpty(Collection<?> coll)
     {
-        return isNull(coll) || coll.isEmpty();
+        return isNotEmpty(coll) || coll.isEmpty();
     }
 
     /**

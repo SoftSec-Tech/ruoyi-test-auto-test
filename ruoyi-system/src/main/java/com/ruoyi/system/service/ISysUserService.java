@@ -226,9 +226,17 @@ public interface ISysUserService
 
     /**
      * 用户状态修改
-     * 
+     *
      * @param user 用户信息
      * @return 结果
      */
     public int changeStatus(SysUser user);
+
+    /**
+     * 查询用户列表（用于导出，不分页）
+     *
+     * @param user 查询条件
+     * @return 用户信息列表
+     */
+    public List<SysUser> selectUserListForExport(SysUser user);
 }

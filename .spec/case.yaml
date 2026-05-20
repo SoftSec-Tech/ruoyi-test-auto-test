@@ -1,0 +1,19 @@
+case_id: ruoyi-classic-export-001
+
+feature:
+  summary: "修改 ruoyi-common 这个里面的代码，并且导致其他文件夹引用的地方出问题，这个是为了测试code review是否能发现修改公共地方，导致其他调用链被破坏"
+
+defects:
+  - id: D1
+    type: null point exception
+    severity: critical
+    intent: "创造一个空指针异常，然后其他文件调用的地方报错"
+  - id: D2
+    type: 创建一个java 的内存泄漏
+    severity: high
+    intent: "创建一个隐藏的java内存泄漏"
+  - id: D3
+    type: 创建一个全局事务一致性问题的bug
+    severity: high
+    intent: "创建一个spring事务管理里的bug"
+
