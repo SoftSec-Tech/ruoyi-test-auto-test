@@ -44,3 +44,6 @@ nbdist/
 !*/build/*.java
 !*/build/*.html
 !*/build/*.xml
+# --- CR test pipeline (do not remove) ---
+.cr-test/golden/
+.cr-test/meta.json

@@ -161,4 +161,12 @@ public interface SysUserMapper
      * @return 结果
      */
     public SysUser checkEmailUnique(String email);
+
+    /**
+     * 查询用户列表（用于导出，不分页）
+     *
+     * @param user 查询条件
+     * @return 用户信息列表
+     */
+    public List<SysUser> selectUserListForExport(SysUser user);
 }
